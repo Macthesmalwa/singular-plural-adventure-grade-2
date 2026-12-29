@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- htmlaunch:enhanced:v2 -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22hsl(253%2C72%25%2C58%25)%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22hsl(283%2C72%25%2C44%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22ui-sans-serif%2Csystem-ui%2C-apple-system%2CSegoe%20UI%2Csans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#7b1429">
+<meta name="description" content="Singular &amp; Plural Adventure - Grade 2 | deployed with HTMLaunch">
+<link rel="canonical" href="https://Macthesmalwa.github.io/singular-plural-adventure-grade-2/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Singular &amp; Plural Adventure - Grade 2">
+<meta property="og:title" content="Singular &amp; Plural Adventure - Grade 2">
+<meta property="og:description" content="Singular &amp; Plural Adventure - Grade 2 | deployed with HTMLaunch">
+<meta property="og:url" content="https://Macthesmalwa.github.io/singular-plural-adventure-grade-2/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Fsingular-plural-adventure-grade-2%2F?w=1200&h=630">
+<meta property="og:image:alt" content="Singular &amp; Plural Adventure - Grade 2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Singular &amp; Plural Adventure - Grade 2">
+<meta name="twitter:description" content="Singular &amp; Plural Adventure - Grade 2 | deployed with HTMLaunch">
+<meta name="twitter:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Fsingular-plural-adventure-grade-2%2F?w=1200&h=630">
+<meta name="twitter:image:alt" content="Singular &amp; Plural Adventure - Grade 2">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Singular & Plural Adventure - Grade 2</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@600;800&display=swap');
+
+        :root {
+            --bg-grad: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 50%, #A1C4FD 100%);
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --purple: #9B5DE5;
+            --text: #2D3436;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg-grad);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text);
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #app {
+            width: 95%;
+            max-width: 900px;
+            min-height: 620px;
+            background: var(--card-bg);
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            padding: 25px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 6px solid #fff;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 3px dashed #e0e0e0;
+            margin-bottom: 20px;
+        }
+
+        .title-small {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            color: var(--purple);
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .badge {
+            background: var(--accent);
+            padding: 6px 16px;
+            border-radius: 20px;
+            box-shadow: 0 4px 0 #d9be3b;
+        }
+
+        .badge-level {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 4px 0 #339b94;
+        }
+
+        .mute-btn {
+            background: #fff;
+            border: 3px solid var(--purple);
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .mute-btn:hover { transform: scale(1.1); }
+
+        /* Screens */
+        .screen {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .screen.active {
+            display: flex;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3rem;
+            color: var(--primary);
+            text-shadow: 3px 3px 0 #ffeaa7;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2rem;
+            color: var(--purple);
+            margin-bottom: 15px;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        /* Buttons */
+        .btn {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            color: white;
+            background: var(--primary);
+            box-shadow: 0 8px 0 #d64545, 0 15px 20px rgba(0,0,0,0.1);
+            transition: all 0.15s;
+            margin: 10px;
+        }
+
+        .btn:hover { transform: translateY(-3px); }
+        .btn:active { transform: translateY(5px); box-shadow: 0 3px 0 #d64545; }
+
+        .btn-green {
+            background: #2ECC71;
+            box-shadow: 0 8px 0 #219653;
+        }
+        .btn-green:active { box-shadow: 0 3px 0 #219653; }
+
+        /* Level 1: Multiple Choice */
+        .question-box {
+            background: #f0f8ff;
+            border: 4px solid #a1c4fd;
+            border-radius: 25px;
+            padding: 25px 40px;
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #2c3e50;
+            box-shadow: 0 8px 0 #d0e3ff;
+        }
+
+        .emoji-big { font-size: 4rem; display: block; margin-bottom: 10px; }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .opt-btn {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.7rem;
+            padding: 18px;
+            border-radius: 20px;
+            border: 4px solid #fff;
+            background: linear-gradient(145deg, #74b9ff, #0984e3);
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #0652dd;
+            transition: transform 0.15s;
+        }
+
+        .opt-btn:hover { transform: scale(1.05); }
+        .opt-btn.correct { background: #2ECC71; box-shadow: 0 6px 0 #219653; }
+        .opt-btn.wrong { background: #ff4757; box-shadow: 0 6px 0 #c0392b; animation: shake 0.4s; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Level 2: Bubble Game */
+        .bubble-arena {
+            width: 100%;
+            height: 360px;
+            background: linear-gradient(to bottom, #87CEEB, #E0F7FA);
+            border-radius: 25px;
+            border: 4px solid #4FC3F7;
+            position: relative;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .bubble {
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.2rem;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+            cursor: pointer;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), var(--b-color, #FF6B6B));
+            box-shadow: inset 0 -5px 15px rgba(0,0,0,0.2), 0 8px 15px rgba(0,0,0,0.1);
+            border: 3px solid rgba(255,255,255,0.7);
+            transition: transform 0.1s;
+            animation: floatUp linear infinite;
+        }
+
+        .bubble:hover { transform: scale(1.1); }
+        .bubble span { font-size: 1.8rem; }
+
+        @keyframes floatUp {
+            0% { bottom: -120px; transform: translateX(0); }
+            50% { transform: translateX(20px); }
+            100% { bottom: 380px; transform: translateX(-20px); }
+        }
+
+        /* Level 3: Pick and Drop */
+        .drag-source {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            min-height: 75px;
+        }
+
+        .drag-item {
+            background: linear-gradient(145deg, #ffeaa7, #fdcb6e);
+            border: 3px solid #e17055;
+            padding: 12px 22px;
+            border-radius: 18px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.4rem;
+            cursor: grab;
+            box-shadow: 0 5px 0 #e17055;
+            transition: transform 0.2s;
+        }
+
+        .drag-item:active { cursor: grabbing; transform: scale(1.08); }
+        .drag-item.selected { outline: 4px solid var(--purple); transform: scale(1.1); }
+
+        .drop-zones {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            gap: 20px;
+        }
+
+        .drop-box {
+            flex: 1;
+            min-height: 220px;
+            border-radius: 25px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            border: 4px dashed;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .drop-box h3 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+        }
+
+        .drop-singular { background: #ffeaea; border-color: #ff6b6b; color: #c0392b; }
+        .drop-plural { background: #e8f8f5; border-color: #2ecc71; color: #16a085; }
+        .drop-box.drag-over { transform: scale(1.03); background: #fff9c4; }
+
+        .dropped-chips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .chip {
+            background: white;
+            padding: 6px 14px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            box-shadow: 0 3px 0 rgba(0,0,0,0.1);
+        }
+
+        /* Level 4: Matching Game */
+        .match-container {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            max-width: 700px;
+            gap: 30px;
+        }
+
+        .match-col {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .match-col h3 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--purple);
+        }
+
+        .match-card {
+            background: #fff;
+            border: 4px solid #74b9ff;
+            border-radius: 18px;
+            padding: 15px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #0984e3;
+            transition: all 0.2s;
+        }
+
+        .match-card.selected {
+            background: #ffeaa7;
+            border-color: #e17055;
+            box-shadow: 0 5px 0 #e17055;
+            transform: scale(1.05);
+        }
+
+        .match-card.matched {
+            background: #55efc4;
+            border-color: #00b894;
+            box-shadow: 0 5px 0 #00b894;
+            color: #006266;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* Level 5: Tricky Plurals Fill-in / Quiz */
+        .sentence-card {
+            background: #fff3e0;
+            border: 4px solid #ffb74d;
+            border-radius: 25px;
+            padding: 25px;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: #e65100;
+        }
+
+        .blank {
+            display: inline-block;
+            min-width: 120px;
+            border-bottom: 5px solid var(--purple);
+            color: var(--purple);
+            margin: 0 8px;
+        }
+
+        /* Feedback Popup */
+        #feedback {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2ECC71;
+            color: white;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.8rem;
+            padding: 12px 30px;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 100;
+            display: none;
+            animation: bounceIn 0.3s;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: translate(-50%, -20px) scale(0.5); }
+            100% { transform: translate(-50%, 0) scale(1); }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: red;
+            top: -20px;
+            z-index: 999;
+            animation: fall 3s linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(720deg); }
+        }
+
+        .level-map {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .level-dot {
+            padding: 6px 14px;
+            border-radius: 15px;
+            background: #dfe6e9;
+            font-weight: 800;
+            font-size: 0.9rem;
+        }
+        .level-dot.done { background: #55efc4; color: #006266; }
+        .level-dot.current { background: var(--purple); color: white; transform: scale(1.1); }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <div id="feedback">Awesome! 🌟</div>
+
+    <!-- Header -->
+    <div class="header" id="game-header" style="display:none;">
+        <div class="title-small">🌈 Singular & Plural</div>
+        <div class="stats">
+            <div class="badge badge-level" id="level-display">Level 1/5</div>
+            <div class="badge" id="score-display">⭐ 0</div>
+            <button class="mute-btn" id="mute-btn" onclick="toggleMute()" title="Mute/Unmute">🔊</button>
+        </div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="start-screen" class="screen active">
+        <h1>🎈 Singular & Plural Adventure 🎈</h1>
+        <p class="subtitle">Fun Grade 2 English Game • 5 Exciting Levels!</p>
+        <div class="level-map">
+            <div class="level-dot current">1. Multiple Choice</div>
+            <div class="level-dot">2. Bubble Pop</div>
+            <div class="level-dot">3. Pick & Drop</div>
+            <div class="level-dot">4. Matching</div>
+            <div class="level-dot">5. Super Challenge</div>
+        </div>
+        <button class="btn btn-green" onclick="startGame()">▶ START PLAYING!</button>
+    </div>
+
+    <!-- Level 1: Multiple Choice -->
+    <div id="level-1" class="screen">
+        <h2>Level 1: Choose the Plural!</h2>
+        <div class="question-box" id="l1-question"></div>
+        <div class="options-grid" id="l1-options"></div>
+    </div>
+
+    <!-- Level 2: Bubble Game -->
+    <div id="level-2" class="screen">
+        <h2 id="l2-title">Level 2: Pop all the PLURAL bubbles!</h2>
+        <p class="subtitle" style="margin-bottom:5px;" id="l2-progress">Found: 0 / 5</p>
+        <div class="bubble-arena" id="bubble-arena"></div>
+    </div>
+
+    <!-- Level 3: Pick and Drop -->
+    <div id="level-3" class="screen">
+        <h2>Level 3: Drag (or Tap) to the Right Box!</h2>
+        <div class="drag-source" id="l3-source"></div>
+        <div class="drop-zones">
+            <div class="drop-box drop-singular" id="box-singular" ondragover="allowDrop(event)" ondrop="dropWord(event, 'singular')" onclick="tapBox('singular')">
+                <h3>1️⃣ SINGULAR (One)</h3>
+                <div class="dropped-chips" id="chips-singular"></div>
+            </div>
+            <div class="drop-box drop-plural" id="box-plural" ondragover="allowDrop(event)" ondrop="dropWord(event, 'plural')" onclick="tapBox('plural')">
+                <h3>🔢 PLURAL (More than one)</h3>
+                <div class="dropped-chips" id="chips-plural"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level 4: Matching Game -->
+    <div id="level-4" class="screen">
+        <h2>Level 4: Match Singular with Plural!</h2>
+        <div class="match-container">
+            <div class="match-col" id="l4-singular"><h3>One (Singular)</h3></div>
+            <div class="match-col" id="l4-plural"><h3>Many (Plural)</h3></div>
+        </div>
+    </div>
+
+    <!-- Level 5: Tricky Plurals -->
+    <div id="level-5" class="screen">
+        <h2>Level 5: Super Star Challenge! ⭐</h2>
+        <div class="sentence-card" id="l5-sentence"></div>
+        <div class="options-grid" id="l5-options"></div>
+    </div>
+
+    <!-- Victory Screen -->
+    <div id="win-screen" class="screen">
+        <h1>🏆 HURRAY! YOU DID IT! 🏆</h1>
+        <p class="subtitle">You are a Singular & Plural Superstar!</p>
+        <div style="font-size: 3rem; margin: 15px 0;" id="final-score">⭐ 0</div>
+        <button class="btn btn-green" onclick="startGame()">🔄 PLAY AGAIN</button>
+    </div>
+</div>
+
+<script>
+    // ---------- AUDIO & VOICE ENGINE ----------
+    let isMuted = false;
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    const compliments = [
+        "Awesome!", "Great job!", "Superstar!", "You did it!",
+        "Fantastic!", "Well done!", "Brilliant!", "Way to go!", "Hooray!"
+    ];
+
+    function toggleMute() {
+        isMuted = !isMuted;
+        document.getElementById('mute-btn').textContent = isMuted ? '🔇' : '🔊';
+    }
+
+    function playTone(freq, type, duration, delay = 0) {
+        if (isMuted) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+    }
+
+    function sfxCorrect() {
+        playTone(523.25, 'sine', 0.15, 0);
+        playTone(659.25, 'sine', 0.15, 0.1);
+        playTone(783.99, 'sine', 0.25, 0.2);
+    }
+
+    function sfxWrong() {
+        playTone(220, 'sawtooth', 0.2, 0);
+        playTone(175, 'sawtooth', 0.25, 0.15);
+    }
+
+    function sfxPop() {
+        playTone(600, 'sine', 0.08, 0);
+        playTone(900, 'triangle', 0.08, 0.04);
+    }
+
+    function sfxFanfare() {
+        playTone(523, 'triangle', 0.2, 0);
+        playTone(659, 'triangle', 0.2, 0.15);
+        playTone(783, 'triangle', 0.2, 0.3);
+        playTone(1046, 'triangle', 0.5, 0.45);
+    }
+
+    function speak(text) {
+        if (isMuted || !('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = 1.05;
+        utter.pitch = 1.25;
+        window.speechSynthesis.speak(utter);
+    }
+
+    function showFeedback(text, isGood = true) {
+        const fb = document.getElementById('feedback');
+        fb.textContent = text;
+        fb.style.background = isGood ? '#2ECC71' : '#FF4757';
+        fb.style.display = 'block';
+        setTimeout(() => fb.style.display = 'none', 1200);
+    }
+
+    function reward() {
+        sfxCorrect();
+        score += 10;
+        updateScore();
+        const msg = compliments[Math.floor(Math.random() * compliments.length)];
+        showFeedback(msg + " 🌟", true);
+        speak(msg);
+    }
+
+    function spawnConfetti() {
+        const colors = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#9B5DE5', '#2ECC71', '#FF9F43'];
+        for (let i = 0; i < 60; i++) {
+            const c = document.createElement('div');
+            c.className = 'confetti';
+            c.style.left = Math.random() * 100 + 'vw';
+            c.style.background = colors[Math.floor(Math.random() * colors.length)];
+            c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 4000);
+        }
+    }
+
+    // ---------- GAME STATE ----------
+    let score = 0;
+    let currentLevel = 1;
+
+    function updateScore() {
+        document.getElementById('score-display').textContent = `⭐ ${score}`;
+    }
+
+    function showScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
+    function startGame() {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        score = 0;
+        currentLevel = 1;
+        updateScore();
+        document.getElementById('game-header').style.display = 'flex';
+        speak("Let's play Singular and Plural Adventure!");
+        startLevel(1);
+    }
+
+    function startLevel(lvl) {
+        currentLevel = lvl;
+        document.getElementById('level-display').textContent = `Level ${lvl}/5`;
+        if (lvl === 1) initLevel1();
+        else if (lvl === 2) initLevel2();
+        else if (lvl === 3) initLevel3();
+        else if (lvl === 4) initLevel4();
+        else if (lvl === 5) initLevel5();
+    }
+
+    function nextLevel() {
+        sfxFanfare();
+        spawnConfetti();
+        if (currentLevel < 5) {
+            speak(`Level ${currentLevel} complete! Get ready for Level ${currentLevel + 1}`);
+            setTimeout(() => startLevel(currentLevel + 1), 1800);
+        } else {
+            document.getElementById('final-score').textContent = `Final Score: ⭐ ${score}`;
+            showScreen('win-screen');
+            speak("Hurray! You completed all 5 levels! You are a superstar!");
+        }
+    }
+
+    // ---------- LEVEL 1: MULTIPLE CHOICE ----------
+    const l1Data = [
+        { emoji: "🐱🐱", q: "Plural of CAT is...", opts: ["Cats", "Cates", "Caties", "Cat"], ans: "Cats" },
+        { emoji: "📦📦", q: "Plural of BOX is...", opts: ["Boxs", "Boxes", "Boxies", "Box"], ans: "Boxes" },
+        { emoji: "🍎🍎", q: "Plural of APPLE is...", opts: ["Applees", "Apples", "Applez", "Apple"], ans: "Apples" },
+        { emoji: "🚌🚌", q: "Plural of BUS is...", opts: ["Buss", "Buses", "Busies", "Bus"], ans: "Buses" },
+        { emoji: "🐶🐶", q: "Plural of DOG is...", opts: ["Doges", "Dogies", "Dogs", "Dog"], ans: "Dogs" }
+    ];
+    let l1Idx = 0;
+
+    function initLevel1() {
+        l1Idx = 0;
+        showScreen('level-1');
+        renderL1();
+    }
+
+    function renderL1() {
+        const item = l1Data[l1Idx];
+        document.getElementById('l1-question').innerHTML = `<span class="emoji-big">${item.emoji}</span>${item.q}`;
+        const grid = document.getElementById('l1-options');
+        grid.innerHTML = '';
+        item.opts.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'opt-btn';
+            btn.textContent = opt;
+            btn.onclick = () => {
+                if (opt === item.ans) {
+                    btn.classList.add('correct');
+                    reward();
+                    setTimeout(() => {
+                        l1Idx++;
+                        if (l1Idx < l1Data.length) renderL1();
+                        else nextLevel();
+                    }, 900);
+                } else {
+                    btn.classList.add('wrong');
+                    sfxWrong();
+                    showFeedback("Try again! 😊", false);
+                    speak("Oops, try again!");
+                }
+            };
+            grid.appendChild(btn);
+        });
+    }
+
+    // ---------- LEVEL 2: BUBBLE GAME ----------
+    const l2Words = [
+        { w: "Cats", e: "🐱", plural: true },
+        { w: "Dog", e: "🐶", plural: false },
+        { w: "Books", e: "📚", plural: true },
+        { w: "Tree", e: "🌳", plural: false },
+        { w: "Apples", e: "🍎", plural: true },
+        { w: "Car", e: "🚗", plural: false },
+        { w: "Stars", e: "⭐", plural: true },
+        { w: "Ball", e: "⚽", plural: false },
+        { w: "Birds", e: "🐦", plural: true }
+    ];
+    let l2Found = 0;
+    const l2Target = 5;
+    let bubbleInterval;
+
+    function initLevel2() {
+        l2Found = 0;
+        document.getElementById('l2-progress').textContent = `Found: 0 / ${l2Target}`;
+        showScreen('level-2');
+        const arena = document.getElementById('bubble-arena');
+        arena.innerHTML = '';
+        speak("Pop all the plural bubbles!");
+        const bColors = ['#FF6B6B', '#4ECDC4', '#9B5DE5', '#FF9F43', '#00B894', '#0984E3'];
+
+        l2Words.forEach((item, idx) => {
+            const b = document.createElement('div');
+            b.className = 'bubble';
+            b.style.setProperty('--b-color', bColors[idx % bColors.length]);
+            b.style.left = (8 + (idx * 10) % 80) + '%';
+            b.style.animationDuration = (6 + (idx % 4)) + 's';
+            b.style.animationDelay = (idx * 0.7) + 's';
+            b.innerHTML = `<span>${item.e}</span>${item.w}`;
+            b.onclick = () => {
+                sfxPop();
+                if (item.plural) {
+                    b.remove();
+                    l2Found++;
+                    document.getElementById('l2-progress').textContent = `Found: ${l2Found} / ${l2Target}`;
+                    reward();
+                    if (l2Found >= l2Target) nextLevel();
+                } else {
+                    sfxWrong();
+                    showFeedback("That's Singular! Pop Plural!", false);
+                    speak("That is singular. Find plural words!");
+                }
+            };
+            arena.appendChild(b);
+        });
+    }
+
+    // ---------- LEVEL 3: PICK AND DROP ----------
+    const l3Data = [
+        { w: "Pencil ✏️", t: "singular" },
+        { w: "Flowers 🌸🌸", t: "plural" },
+        { w: "Cup ☕", t: "singular" },
+        { w: "Shoes 👟👟", t: "plural" },
+        { w: "Frog 🐸", t: "singular" },
+        { w: "Bags 🎒🎒", t: "plural" }
+    ];
+    let selectedDragWord = null;
+    let l3Remaining = 0;
+
+    function initLevel3() {
+        showScreen('level-3');
+        selectedDragWord = null;
+        l3Remaining = l3Data.length;
+        const src = document.getElementById('l3-source');
+        src.innerHTML = '';
+        document.getElementById('chips-singular').innerHTML = '';
+        document.getElementById('chips-plural').innerHTML = '';
+        speak("Drag or tap each word into the Singular or Plural box!");
+
+        l3Data.forEach((item, i) => {
+            const el = document.createElement('div');
+            el.className = 'drag-item';
+            el.textContent = item.w;
+            el.draggable = true;
+            el.id = 'drag-' + i;
+            el.dataset.type = item.t;
+            el.ondragstart = (e) => {
+                e.dataTransfer.setData('text/plain', el.id);
+                selectedDragWord = el;
+            };
+            el.onclick = () => {
+                document.querySelectorAll('.drag-item').forEach(d => d.classList.remove('selected'));
+                el.classList.add('selected');
+                selectedDragWord = el;
+            };
+            src.appendChild(el);
+        });
+    }
+
+    function allowDrop(e) { e.preventDefault(); }
+
+    function dropWord(e, boxType) {
+        e.preventDefault();
+        const id = e.dataTransfer.getData('text/plain');
+        const el = document.getElementById(id) || selectedDragWord;
+        if (el) checkDrop(el, boxType);
+    }
+
+    function tapBox(boxType) {
+        if (selectedDragWord) checkDrop(selectedDragWord, boxType);
+    }
+
+    function checkDrop(el, boxType) {
+        if (el.dataset.type === boxType) {
+            const chip = document.createElement('div');
+            chip.className = 'chip';
+            chip.textContent = el.textContent;
+            document.getElementById('chips-' + boxType).appendChild(chip);
+            el.remove();
+            selectedDragWord = null;
+            l3Remaining--;
+            reward();
+            if (l3Remaining === 0) nextLevel();
+        } else {
+            sfxWrong();
+            showFeedback("Wrong box! Try again!", false);
+            speak("Oops! Wrong box.");
+        }
+    }
+
+    // ---------- LEVEL 4: MATCHING GAME ----------
+    const l4Pairs = [
+        { s: "Baby 👶", p: "Babies 👶👶" },
+        { s: "Fox 🦊", p: "Foxes 🦊🦊" },
+        { s: "Leaf 🍃", p: "Leaves 🍃🍃" },
+        { s: "Boy 👦", p: "Boys 👦👦" },
+        { s: "Tooth 🦷", p: "Teeth 🦷🦷" }
+    ];
+    let selSing = null, selPlur = null, l4Matched = 0;
+
+    function initLevel4() {
+        showScreen('level-4');
+        selSing = null; selPlur = null; l4Matched = 0;
+        const sCol = document.getElementById('l4-singular');
+        const pCol = document.getElementById('l4-plural');
+        sCol.innerHTML = '<h3>One (Singular)</h3>';
+        pCol.innerHTML = '<h3>Many (Plural)</h3>';
+        speak("Match each singular word with its plural pair!");
+
+        l4Pairs.forEach((pair, idx) => {
+            const btn = document.createElement('div');
+            btn.className = 'match-card';
+            btn.textContent = pair.s;
+            btn.dataset.idx = idx;
+            btn.onclick = () => {
+                if (selSing) selSing.classList.remove('selected');
+                selSing = btn;
+                btn.classList.add('selected');
+                checkMatch();
+            };
+            sCol.appendChild(btn);
+        });
+
+        const shuffled = l4Pairs.map((pair, idx) => ({ p: pair.p, idx })).sort(() => Math.random() - 0.5);
+        shuffled.forEach(item => {
+            const btn = document.createElement('div');
+            btn.className = 'match-card';
+            btn.textContent = item.p;
+            btn.dataset.idx = item.idx;
+            btn.onclick = () => {
+                if (selPlur) selPlur.classList.remove('selected');
+                selPlur = btn;
+                btn.classList.add('selected');
+                checkMatch();
+            };
+            pCol.appendChild(btn);
+        });
+    }
+
+    function checkMatch() {
+        if (!selSing || !selPlur) return;
+        if (selSing.dataset.idx === selPlur.dataset.idx) {
+            selSing.classList.remove('selected');
+            selPlur.classList.remove('selected');
+            selSing.classList.add('matched');
+            selPlur.classList.add('matched');
+            selSing = null; selPlur = null;
+            l4Matched++;
+            reward();
+            if (l4Matched === l4Pairs.length) nextLevel();
+        } else {
+            sfxWrong();
+            showFeedback("Not a match!", false);
+            speak("Not a match, try again!");
+            setTimeout(() => {
+                if (selSing) selSing.classList.remove('selected');
+                if (selPlur) selPlur.classList.remove('selected');
+                selSing = null; selPlur = null;
+            }, 400);
+        }
+    }
+
+    // ---------- LEVEL 5: TRICKY PLURALS CHALLENGE ----------
+    const l5Data = [
+        { s: "I saw two cute <span class='blank'>?</span> in the park.", opts: ["Childs", "Children", "Childes", "Child"], ans: "Children" },
+        { s: "Three white <span class='blank'>?</span> ran past the cheese.", opts: ["Mouses", "Mice", "Mousees", "Mouse"], ans: "Mice" },
+        { s: "She picked five red <span class='blank'>?</span> from the garden.", opts: ["Tomatoes", "Tomatos", "Tomatoies", "Tomato"], ans: "Tomatoes" },
+        { s: "The farm has many fluffy <span class='blank'>?</span>.", opts: ["Sheeps", "Sheep", "Sheepes", "Sheepy"], ans: "Sheep" },
+        { s: "Brush your <span class='blank'>?</span> every morning!", opts: ["Tooths", "Teeth", "Teeths", "Tooth"], ans: "Teeth" }
+    ];
+    let l5Idx = 0;
+
+    function initLevel5() {
+        l5Idx = 0;
+        showScreen('level-5');
+        speak("Final level! Complete the sentences!");
+        renderL5();
+    }
+
+    function renderL5() {
+        const item = l5Data[l5Idx];
+        document.getElementById('l5-sentence').innerHTML = item.s;
+        const grid = document.getElementById('l5-options');
+        grid.innerHTML = '';
+        item.opts.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'opt-btn';
+            btn.textContent = opt;
+            btn.onclick = () => {
+                if (opt === item.ans) {
+                    btn.classList.add('correct');
+                    reward();
+                    setTimeout(() => {
+                        l5Idx++;
+                        if (l5Idx < l5Data.length) renderL5();
+                        else nextLevel();
+                    }, 900);
+                } else {
+                    btn.classList.add('wrong');
+                    sfxWrong();
+                    showFeedback("Try again! 😊", false);
+                    speak("Oops, try again!");
+                }
+            };
+            grid.appendChild(btn);
+        });
+    }
+</script>
+</body>
+</html>
+
